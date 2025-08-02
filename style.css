@@ -1,0 +1,184 @@
+*{
+    margin: auto;
+    font-family: 'Raleway', sans-serif;
+    padding: 0px;
+    
+}
+body{
+  margin: 0px;
+  padding: 0px;
+  overflow-x: hidden;
+  background-image: url("background.png");
+  background-position:center;
+  background-size: contain;
+
+}
+/* navbar code */
+.logo h1
+{
+    color:rgb(24, 12, 12); 
+    font-size: 50px;
+}
+nav{
+    display: flex;
+    padding: 2% 15px;
+    justify-content: space-between;
+    align-items: center;
+    
+    background-size: cover;
+    border-radius: 30px 0px 30px 0px;
+
+
+}
+nav img{
+    padding-left: 15px;
+    display: inline;
+    width: 135px;
+}
+.nav-links
+{
+    display: inline ;
+    flex: 1;
+    text-align: right;
+    
+}
+.nav-links li
+{
+    display:inline-block;
+    list-style: none;
+    padding: 5px 12px;
+    position: relative;
+    width: auto;
+
+}
+.nav-links li a{
+    color: #183d70;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.nav-links li::after{
+    content:"";
+    width: 0px;
+    height:2px ;
+    background: rgb(0, 255, 255);
+    display: block;
+    margin: auto;
+    transition: 0.5s;
+    
+}
+.nav-links li:hover::after{
+    transition: 0.7s;
+
+    width: 100%;
+}
+
+/* @keyframes a1{
+    0%{transform:scale(1.1);}
+    50%{transform:scale(1);}
+    100%{transform:scale(1.1);}
+} */
+.logo
+{
+    padding-left: 20px;
+    font-size: 40px;
+    animation-name: a1;
+    animation-duration:1.3s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease;
+    animation-direction:inherit;
+}
+
+/* home page------------------- */
+.container1{
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    max-width: 1200px;
+    width: 100%;
+    margin-top: 120px;
+}
+.text-section {
+    padding: 40px;
+    flex: 1;
+}
+.text-section h1 {
+    font-size: 36px;
+    margin: 0 0 20px;
+}
+.text-section p {
+    font-size: 18px;
+    color: #555;
+}
+.calendar-section {
+    background-color: #f0f4ff;
+    padding: 40px;
+    flex: 1;
+    position: relative;
+}
+.calendar {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: #3b82f6;
+    color: #fff;
+}
+.calendar-header h2 {
+    margin: 0;
+}
+.calendar-body {
+    display: flex;
+    padding: 20px;
+}
+.calendar-day {
+    flex: 1;
+    padding: 10px;
+    border-right: 1px solid #eee;
+}
+.calendar-day:last-child {
+    border-right: none;
+}
+.event {
+    background-color: #e0e7ff;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+.event:last-child {
+    margin-bottom: 0;
+}
+.small-calendar {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+.small-calendar h3 {
+    margin: 0 0 10px;
+}
+.small-calendar table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.small-calendar th, .small-calendar td {
+    padding: 5px;
+    text-align: center;
+}
+.small-calendar .highlight {
+    background-color: #3b82f6;
+    color: #fff;
+    border-radius: 50%;
+}

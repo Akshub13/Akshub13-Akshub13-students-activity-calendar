@@ -1,0 +1,176 @@
+
+        body {
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";            margin: 0;
+            background-image: url('https://wallpapercave.com/wp/wp2508260.jpg');
+            background-size: cover;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            background-color: rgba(255, 255, 255, 0.75); /* More transparent white */
+            flex-direction: column;
+            padding: 20px;
+            border-radius: 10px; /* Rounded corners */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            margin: 20px; /* Add margin to separate from the edges */
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: rgb(248, 250, 252);
+            color: #333; /* Changed to dark text for contrast */
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .header a{
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-size:20px;
+            text-decoration:none;
+            color:black;
+        }
+
+        .logout-button {
+            padding: 10px 15px;
+            background-color: #d9534f; /* Bootstrap danger color */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .logout-button:hover {
+            background-color: #c9302c; /* Darker shade on hover */
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin: 0 0 10px;
+            font-size: 24px;
+        }
+
+        .card p {
+            margin: 0;
+            color: #666;
+        }
+
+        .mini-tabs {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            background-color: rgb(246, 247, 248);
+            border-radius: 5px;
+        }
+
+        .mini-tab {
+            flex: 1;
+            background-color: rgb(246, 247, 248);
+            color: #333; /* Changed to dark text for contrast */
+            text-align: center;
+            padding: 15px;
+            border-radius: 5px;
+            margin-right: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .mini-tab:last-child {
+            margin-right: 0;
+        }
+
+        .mini-tab:hover {
+            background-color: #0056b3;
+            color: white; /* Change text color on hover */
+        }
+
+        .count {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .search{
+            background-color: rgb(246, 247, 248);
+            color: #333;
+            display:flex;
+            padding: 15px;
+            border-radius: 5px;
+            margin-right: 10px;
+            cursor: pointer;
+            width: 700px;
+        }
+
+        .search_field{
+            width: 400px;
+            height:25px;
+            font-size:17px;
+        }
+
+        .search input:focus{
+            border:1px solid black;
+        }
+
+        .btn{
+            margin-left: 10px;
+            margin-top: 2px;
+            font-size: 16px;
+            background-color: #007bff; /* Blue background */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            height:25px;
+        }
+/* General Table Styles */
+table {
+    width: 650px;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-family: Arial, sans-serif;
+    background-color: #333;
+}
+
+/* Table Header */
+th {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* Table Data */
+td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 13px;
+    color: white;
+}
+
+
+/* Table Borders */
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+
+
+    

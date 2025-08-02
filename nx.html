@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          integrity="sha512-iecdLmaskl7CVkqk1w2/knoG80kXw58+CPaeFIXZZ+IiHnRsq27VDA8/6S7srUgjM94sv5eGSmZA+PGFzG/9xw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-image: url('https://wallpapercave.com/wp/wp2508260.jpg');
+            background-size: cover;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            background-color: rgba(255, 255, 255, 0.75); /* More transparent white */
+            flex-direction: column;
+            padding: 20px;
+            border-radius: 10px; /* Rounded corners */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            margin: 20px; /* Add margin to separate from the edges */
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: rgb(248, 250, 252);
+            color: #333; /* Changed to dark text for contrast */
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .logout-button {
+            padding: 10px 15px;
+            background-color: #d9534f; /* Bootstrap danger color */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .logout-button:hover {
+            background-color: #c9302c; /* Darker shade on hover */
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin: 0 0 10px;
+            font-size: 24px;
+        }
+
+        .card p {
+            margin: 0;
+            color: #666;
+        }
+
+        .mini-tabs {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .mini-tab {
+            flex: 1;
+            background-color: rgb(246, 247, 248);
+            color: #333; /* Changed to dark text for contrast */
+            text-align: center;
+            padding: 15px;
+            border-radius: 5px;
+            margin-right: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .mini-tab:last-child {
+            margin-right: 0;
+        }
+
+        .mini-tab:hover {
+            background-color: #0056b3;
+            color: white; /* Change text color on hover */
+        }
+
+        .count {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .search-input {
+            width: 80%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        select.search-input {
+            width: 80%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: white;
+            color: #333;
+        }
+
+        .events-section {
+            margin-top: 20px;
+            display: none; /* Initially hidden */
+        }
+
+        .events-section h3 {
+            margin: 0 0 10px;
+        }
+
+        .event {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 10px margin: 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            .header .search-bar {
+                width: 100%;
+            }
+
+            .mini-tabs {
+                flex-direction: column;
+            }
+
+            .mini-tab {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Admin Dashboard</h1>
+            <button class="logout-button">Log Out</button>
+        </div>
+        <div class="card">
+            <h2>Welcome to the Admin Dashboard</h2>
+            <p>Your one-stop solution for managing connections and overseeing operations.</p>
+        </div>
+        <div class="mini-tabs">
+            <div class="mini-tab">
+                All Institutes
+                <div class="count">2</div>
+            </div>
+            <div class="mini-tab">
+                All Students
+                <div class="count">250</div>
+            </div>
+            <div class="mini-tab">
+                All Events
+                <div class="count">30</div>
+            </div>
+        </div>
+        <div class="mini-tabs">
+            <div class="mini-tab">
+                Check for Institute
+                <div class="count"></div>
+                <select class="search-input" id="instituteSelect" onchange="showEvents()">
+                    <option value="" disabled selected>Select an Institute...</option>
+                    <option value="institute1">Institute 1</option>
+                    <option value="institute2">Institute 2</option>
+                    <option value="institute3">Institute 3</option>
+                </select>
+            </div>
+            <div class="mini-tab">
+                Check for Student Enroll
+                <div class="count"></div>
+                <select class="search-input">
+                    <option value="" disabled selected>Select a Student...</option>
+                    <option value="student1">Student 1</option>
+                    <option value="student2">Student 2</option>
+                    <option value="student3">Student 3</option>
+                </select>
+            </div>
+        </div>
+        <div class="events-section" id="eventsSection">
+            <h3>Events for Selected Institute</h3>
+            <div class="event" id="event1">Event 1: Workshop on AI</div>
+            <div class="event" id="event2">Event 2: Annual Sports Day</div>
+            <div class="event" id="event3">Event 3: Science Fair</div>
+        </div>
+    </div>
+
+    <script>
+        function showEvents() {
+            const instituteSelect = document.getElementById('instituteSelect');
+            const eventsSection = document.getElementById('eventsSection');
+            if (instituteSelect.value) {
+                eventsSection.style.display = 'block'; // Show events section
+            } else {
+                eventsSection.style.display = 'none'; // Hide events section
+            }
+        }
+    </script>
+</body>
+</html>
